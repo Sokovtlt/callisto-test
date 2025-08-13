@@ -2,11 +2,9 @@ services:
   sokov-html:
     image: nginx:alpine
     container_name: sokov-html
+    ports:
+      - "8080:80"  # Порт 8080 на хосте → 80 в контейнере
     volumes:
       - ./sokov:/usr/share/nginx/html:ro
     networks:
       - washservice_net
-
-networks:
-  washservice_net:
-    external: true
