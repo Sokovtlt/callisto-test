@@ -9,3 +9,7 @@ services:
       - ./sokov:/usr/share/nginx/html:ro
     networks:
       - washservice_net
+
+networks:
+  washservice_net:
+    external: true
